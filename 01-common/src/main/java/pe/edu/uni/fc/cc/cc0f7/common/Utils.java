@@ -1,11 +1,43 @@
 package pe.edu.uni.fc.cc.cc0f7.common;
 
+/**
+ * Funciones comunes para los módulos del proyecto padre
+ */
 public class Utils {
 
-    public static int modulo(int a, int n){
+    /**
+     * Funcion que calcula el modulo (a mod n)
+     * */
+    public static int modulo(int a, int n) {
         int result = 0;
-        if (n<=0){result =-1;}
-        result = (a % n +n)%n;
+        if (n <= 0){result = -1;}
+        result = (a % n + n) % n;
         return result;
     }
+
+    /**
+    * Funcion que calcula el maximo comun divisor
+    * */
+    public static int gcd(int x, int y) {
+       while (y != 0) {
+           int temp = y;
+           y = modulo(x,y);
+           x = temp;
+       }
+       return x;
+    }
+
+    /**
+     * Calcula el Inverso modular (a-1) de a
+     * */
+    public static int modInverse(int a, int m){
+        a = modulo(a,m);
+        for (int x = 1; x < m; x++) {
+            if (modulo(a*x, m) == 1){
+                return x;
+            }
+        }
+        return -1; //No existe inverso modular
+    }
+
 }
