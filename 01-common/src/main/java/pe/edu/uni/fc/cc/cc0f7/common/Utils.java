@@ -1,5 +1,7 @@
 package pe.edu.uni.fc.cc.cc0f7.common;
 
+import static pe.edu.uni.fc.cc.cc0f7.common.Constants.UPPER_TO_LOWER_CASE;
+
 /**
  * Funciones comunes para los módulos del proyecto padre
  */
@@ -38,6 +40,16 @@ public class Utils {
             }
         }
         return -1; //No existe inverso modular
+    }
+
+    public static char switchCase(char c){
+
+        if (Character.isLowerCase(c)) {
+            c = (char) (c - UPPER_TO_LOWER_CASE);
+        }else {
+          c= (char)(c+UPPER_TO_LOWER_CASE);
+        }
+        return c;
     }
 
 }
