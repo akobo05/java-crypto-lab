@@ -13,11 +13,12 @@ import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.util.Base64;
 
+import static pe.edu.uni.fc.cc.cc0f7.common.Constants.AES_ALGORITHM;
+import static pe.edu.uni.fc.cc.cc0f7.common.Constants.TRANSFORMATION_AES_CBC;
 import static pe.edu.uni.fc.cc.cc0f7.common.Utils.byteToHex;
 public class AESCBCCipherApp {
 
-    public static final String AES_ALGORITHM= "AES";
-    public static final String TRANSFORMATION_AES_CBC= "AES/CBC/PKCS5Padding";
+
 
 
     public static void main(String[] args) {
