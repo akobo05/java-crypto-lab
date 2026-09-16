@@ -1,5 +1,7 @@
 package pe.edu.uni.fc.cc.cc0f7.common;
 
+import java.util.HexFormat;
+
 import static pe.edu.uni.fc.cc.cc0f7.common.Constants.UPPER_TO_LOWER_CASE;
 
 /**
@@ -50,6 +52,10 @@ public class Utils {
           c= (char)(c+UPPER_TO_LOWER_CASE);
         }
         return c;
+    }
+
+    public static String byteToHex(byte[] bytes){
+       return HexFormat.of().withUpperCase().withDelimiter(" ").formatHex(bytes);
     }
 
 }

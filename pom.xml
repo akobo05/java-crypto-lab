@@ -11,6 +11,7 @@
     <modules>
         <module>01-common</module>
         <module>02-substitution</module>
+        <module>03_symetric</module>
     </modules>
 
     <properties>
