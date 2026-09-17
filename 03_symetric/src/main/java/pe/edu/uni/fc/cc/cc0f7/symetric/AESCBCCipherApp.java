@@ -10,12 +10,13 @@ import java.nio.charset.StandardCharsets;
 import java.security.InvalidAlgorithmParameterException;
 import java.security.InvalidKeyException;
 import java.security.NoSuchAlgorithmException;
-import java.security.SecureRandom;
 import java.util.Base64;
 
-import static pe.edu.uni.fc.cc.cc0f7.common.Constants.AES_ALGORITHM;
-import static pe.edu.uni.fc.cc.cc0f7.common.Constants.TRANSFORMATION_AES_CBC;
+import static pe.edu.uni.fc.cc.cc0f7.common.Constants.*; //mejorar aqui que no traiga todo
 import static pe.edu.uni.fc.cc.cc0f7.common.Utils.byteToHex;
+import static pe.edu.uni.fc.cc.cc0f7.common.Utils.randomKey;
+import static pe.edu.uni.fc.cc.cc0f7.common.Utils.generateIV;
+
 public class AESCBCCipherApp {
 
 
@@ -25,16 +26,19 @@ public class AESCBCCipherApp {
         System.out.println("AES CBS Cipher APP!!!");
         //fuente de aleatoriedad
 
-        SecureRandom sr = new SecureRandom();
+    //    SecureRandom sr = new SecureRandom();
         // generar la llave AES
-        byte[] key = new byte[16];
-        sr.nextBytes(key); // Aqui llenamos la llave
+      //  byte[] key = new byte[16];
+     //   sr.nextBytes(key); // Aqui llenamos la llave
+
+       byte[] key = randomKey(AES_BYTES_LENGTH_128);
         System.out.println(byteToHex(key));
         System.out.println("done !!!");
 
         //Initial Vector
-        byte[] initVector =  new byte[16];
-        sr.nextBytes(initVector);
+     //   byte[] initVector =  new byte[16];
+     //   sr.nextBytes(initVector);
+        byte[] initVector = generateIV(AES_CBC_IV_LENGTH);
         System.out.println("IV");
         System.out.println(byteToHex(initVector));
 

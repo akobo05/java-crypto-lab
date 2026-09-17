@@ -1,5 +1,6 @@
 package pe.edu.uni.fc.cc.cc0f7.common;
 
+import java.security.SecureRandom;
 import java.util.HexFormat;
 
 import static pe.edu.uni.fc.cc.cc0f7.common.Constants.UPPER_TO_LOWER_CASE;
@@ -58,4 +59,15 @@ public class Utils {
        return HexFormat.of().withUpperCase().withDelimiter(" ").formatHex(bytes);
     }
 
+    public static byte[] randomKey(int keySize){
+        byte [] key = new byte[keySize];
+        new SecureRandom().nextBytes(key);
+        return key;
+    }
+
+    public static byte[] generateIV(int length){
+        byte[] iv =new byte[length];
+        new SecureRandom().nextBytes(iv);
+        return iv;
+    }
 }
