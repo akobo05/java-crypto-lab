@@ -15,7 +15,7 @@ public class Utils {
      * */
     public static int modulo(int a, int n) {
         int result = 0;
-        if (n <= 0){result = -1;}
+        if (n <= 0){return result = -1;}
         result = (a % n + n) % n;
         return result;
     }
