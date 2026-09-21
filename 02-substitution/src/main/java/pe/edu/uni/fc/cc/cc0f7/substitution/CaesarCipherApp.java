@@ -17,7 +17,7 @@ public class CaesarCipherApp {
             if (Character.isLetter(originalChar)) {
                 // verificar si es mayuscula o minuscula
                 char base = Character.isUpperCase(originalChar) ? 'A' : 'a';
-                char encryptedChar = (char) (modulo(originalChar - base + key, ALPHABET_SIZE) + base);
+                char encryptedChar = (char) (modulo(originalChar - base + key, ALPHABET_SIZE) + base); //char pasa los numeros a ASCII
                 result.append(encryptedChar);
             } else {
                 result.append(originalChar);
