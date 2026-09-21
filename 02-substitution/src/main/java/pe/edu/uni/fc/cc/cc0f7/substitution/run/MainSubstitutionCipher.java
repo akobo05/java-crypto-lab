@@ -1,23 +1,27 @@
 package pe.edu.uni.fc.cc.cc0f7.substitution.run;
-
-
 import pe.edu.uni.fc.cc.cc0f7.substitution.services.SubstitutionCipher;
 
-
-
+/**
+ * Clase que utiliza la clase SubstitutionCipher
+ */
 public class MainSubstitutionCipher {
     public static void main(String[] args) {
-         char[] key = {
-                'q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p',
-                'a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l',
-                'z', 'x', 'c', 'v', 'b', 'n', 'm'
+        System.out.println("Main Substitution Cipher!!!");
+        char[] key = {
+                'q','w','e','r','t','y','u','i','o','p',
+                'a','s','d','f','g','h','j','k','l',
+                'z','x','c','v','b','n','m'
         };
         SubstitutionCipher cipher = new SubstitutionCipher(key);
-        String original = "Texto a ser cifrado por el algoritmo de substitucion";
-        String encrypt_message = cipher.encrypt(original);
-        String decrypt_message = cipher.decrypt(encrypt_message);
-        System.out.println(encrypt_message);
-        System.out.println(decrypt_message);
 
+        String original_message = "Texto a ser cifrado con el algoritmo de substitution!";
+        String encrypted_message = cipher.encrypt(original_message);
+        String decrypted_message = cipher.decrypt(encrypted_message);
+
+        System.out.println("Mensaje original: " + original_message);
+        System.out.println("Mensaje encrypted: " + encrypted_message);
+        System.out.println("Mensaje decrypted: " + decrypted_message);
     }
+
 }
+

@@ -9,12 +9,12 @@
         <version>1.0-SNAPSHOT</version>
     </parent>
 
-    <groupId>pe.edu.uni.fc.cc.cc0f7.symetric</groupId>
-    <artifactId>03_symetric</artifactId>
+    <groupId>pe.edu.uni.fc.cc.cc0f7.symmetric</groupId>
+    <artifactId>03_symmetric</artifactId>
 
     <properties>
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        <maven.compiler.source>25</maven.compiler.source>
+        <maven.compiler.target>25</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
