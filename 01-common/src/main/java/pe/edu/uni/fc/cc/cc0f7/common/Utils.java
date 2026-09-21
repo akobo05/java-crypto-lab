@@ -45,20 +45,18 @@ public class Utils {
         return -1; //No existe inverso modular
     }
 
-    /**
-     * convierte de miniscula a mayuscula y viceversa
-     * */
     public static char switchCase(char c){
-        if(Character.isLowerCase(c)){
-            c = (char)(c - UPPER_TO_LOWER_CASE);
-        } else {
-            c = (char)(c + UPPER_TO_LOWER_CASE);
+
+        if (Character.isLowerCase(c)) {
+            c = (char) (c - UPPER_TO_LOWER_CASE);
+        }else {
+          c= (char)(c+UPPER_TO_LOWER_CASE);
         }
         return c;
     }
 
     public static String byteToHex(byte[] bytes){
-        return HexFormat.of().withUpperCase().withDelimiter(" ").formatHex(bytes);
+       return HexFormat.of().withUpperCase().withDelimiter(" ").formatHex(bytes);
     }
 
     public static byte[] randomKey(int keySize){
@@ -68,9 +66,8 @@ public class Utils {
     }
 
     public static byte[] generateIV(int length){
-        byte [] iv = new byte[length];
+        byte[] iv =new byte[length];
         new SecureRandom().nextBytes(iv);
         return iv;
     }
-
 }

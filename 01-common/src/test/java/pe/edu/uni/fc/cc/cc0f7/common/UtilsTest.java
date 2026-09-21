@@ -3,9 +3,7 @@ package pe.edu.uni.fc.cc.cc0f7.common;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static pe.edu.uni.fc.cc.cc0f7.common.Utils.gcd;
-import static pe.edu.uni.fc.cc.cc0f7.common.Utils.modulo;
-import static pe.edu.uni.fc.cc.cc0f7.common.Utils.switchCase;
+import static pe.edu.uni.fc.cc.cc0f7.common.Utils.*;
 
 /**
  * Clase de pruebas de la clase Utils
@@ -25,12 +23,11 @@ public class UtilsTest {
         int b = 17;
         assertEquals(1, gcd(a, b));
     }
-
     @Test
-    public void testSwitchCase() {
-        char minus = 'd';
-        char mayus = 'K';
-        assertEquals('D', switchCase(minus));
-        assertEquals('k', switchCase(mayus));
+    public void testSwitchCase(){
+        char min='d';
+        char may='K';
+        assertEquals('D',switchCase(min));
+        assertEquals('k',switchCase(may));
     }
 }
