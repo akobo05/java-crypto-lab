@@ -1,5 +1,7 @@
 package pe.edu.uni.fc.cc.cc0f7.common;
 
+import java.nio.file.Paths;
+
 /**
  * Clase que alberga las constantes de los sub proyectos del proyecto Padre
  */
@@ -23,5 +25,20 @@ public class Constants {
     //HASHING
     public static final String SHA_256_ALGORITHM = "SHA-256";
     public static final String PBKDF2_WITH_HMAC_SHA_256_ALGORITHM="PBKDF2WithHmacSHA256";
+    public static final String PBKDF2_WITH_HMAC_SHA256_ALGORITHM = "PBKDF2WithHmacSHA256";
+    public static final int PBKDF2_KEY_SIZE_512 = 512;
+    // PROVIDER
+    public static final String BC_FIPS_PROVIDER = "BCFIPS";
+    // CONTAINER PKCS#12
+    public static final String PKCS12_KEYSTORE_TYPE = "PKCS12";
+    public static final String CONTAINER_PASSWORD = "container-password";
+    public static final String KEY_USE_PASSWORD = "key-use-password";
+    // FILENAME
+    public static final String P12_EXTENSION = ".p12";
+    public static final String USER_HOME = System.getProperty("user.home");
+    // AES
+    public static final String AES_CONTAINER_FILENAME = Paths.get(USER_HOME, "aes-container" + P12_EXTENSION).toString();
+    public static final int AES_KEY_SIZE_256 = 256;
+    public static final String AES_ALIAS = "aes_key";
 
 }
