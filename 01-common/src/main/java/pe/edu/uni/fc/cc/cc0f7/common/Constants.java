@@ -40,5 +40,11 @@ public class Constants {
     public static final String AES_CONTAINER_FILENAME = Paths.get(USER_HOME, "aes-container" + P12_EXTENSION).toString();
     public static final int AES_KEY_SIZE_256 = 256;
     public static final String AES_ALIAS = "aes_key";
-
+    //RSA
+    public static final int RSA_KEY_SIZE_2048 = 2048;
+    public static final String RSA_ALGORITHM = "RSA";
+    // ECC
+    public static final String EC_ALGORITHM = "EC";
+    public static final String EC_KEY_PARAMETER_SPEC = "secp256r1";
+    public static final String EC_SIGN_ALGORITHM = "SHA256withECDSA";
 }
