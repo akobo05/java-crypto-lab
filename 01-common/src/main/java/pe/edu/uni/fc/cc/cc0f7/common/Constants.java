@@ -43,6 +43,7 @@ public class Constants {
     //RSA
     public static final int RSA_KEY_SIZE_2048 = 2048;
     public static final String RSA_ALGORITHM = "RSA";
+    public static final String RSA_SIGN_ALGORITHM = "SHA256WithRSA";
     // ECC
     public static final String EC_ALGORITHM = "EC";
     public static final String EC_KEY_PARAMETER_SPEC = "secp256r1";

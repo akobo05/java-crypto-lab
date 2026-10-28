@@ -15,6 +15,7 @@
         <module>04_hashing</module>
         <module>05_container</module>
         <module>06_asymmetric</module>
+        <module>07_dep</module>
     </modules>
 
     <properties>

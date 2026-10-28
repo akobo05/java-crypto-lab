@@ -23,6 +23,12 @@
             <artifactId>01-common</artifactId>
             <version>1.0-SNAPSHOT</version>
         </dependency>
+        <!-- Source: https://mvnrepository.com/artifact/org.bouncycastle/bcpkix-fips -->
+        <dependency>
+            <groupId>org.bouncycastle</groupId>
+            <artifactId>bcpkix-fips</artifactId>
+            <version>2.1.12</version>
+        </dependency>
     </dependencies>
 
 </project>
