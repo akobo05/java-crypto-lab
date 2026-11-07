@@ -5,7 +5,9 @@ import javax.crypto.Cipher;
 import javax.crypto.IllegalBlockSizeException;
 import javax.crypto.NoSuchPaddingException;
 import java.security.*;
+import java.security.interfaces.ECPrivateKey;
 import java.security.interfaces.ECPublicKey;
+import java.security.interfaces.RSAPrivateKey;
 import java.security.interfaces.RSAPublicKey;
 
 import static pe.edu.uni.fc.cc.cc0f7.common.Constants.EC_ALGORITHM;
@@ -37,6 +39,18 @@ public class AsymmetricCipherService {
         if (publicKey instanceof RSAPublicKey) {
             this.algorithm = RSA_ALGORITHM;
         } else if (publicKey instanceof ECPublicKey) {
+            this.algorithm = EC_ALGORITHM;
+        } else {
+            this.algorithm = null;
+        }
+    }
+
+    public AsymmetricCipherService(final PrivateKey privateKey){
+        this.privateKey = privateKey;
+        this.publicKey = null;
+        if (privateKey instanceof RSAPrivateKey){
+            this.algorithm = RSA_ALGORITHM;
+        } else if (privateKey instanceof ECPrivateKey){
             this.algorithm = EC_ALGORITHM;
         } else {
             this.algorithm = null;
