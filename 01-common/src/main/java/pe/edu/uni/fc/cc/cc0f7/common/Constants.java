@@ -35,13 +35,17 @@ public class Constants {
     public static final String KEY_USE_PASSWORD = "key-use-password";
     // FILENAME
     public static final String P12_EXTENSION = ".p12";
+    public static final String CER_EXTENSION = ".cer";
     public static final String USER_HOME = System.getProperty("user.home");
     // AES
     public static final String AES_CONTAINER_FILENAME = Paths.get(USER_HOME, "aes-container" + P12_EXTENSION).toString();
+    // CERTIFICATES FILENAME
+    public static final String USER_CD_FILENAME = Paths.get(USER_HOME, "user-cd" + CER_EXTENSION).toString();
     public static final int AES_KEY_SIZE_256 = 256;
     public static final String AES_ALIAS = "aes_key";
     //RSA
     public static final int RSA_KEY_SIZE_2048 = 2048;
+    public static final int RSA_KEY_SIZE_4096 = 4096;
     public static final String RSA_ALGORITHM = "RSA";
     public static final String RSA_SIGN_ALGORITHM = "SHA256WithRSA";
     // ECC
