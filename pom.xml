@@ -17,6 +17,7 @@
         <module>06_asymmetric</module>
         <module>07_dep</module>
         <module>08_pki</module>
+        <module>09_digital_signature</module>
     </modules>
 
     <properties>
