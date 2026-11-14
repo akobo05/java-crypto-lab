@@ -1,4 +1,4 @@
-package pe.edu.uni.fc.cc.cc0f7.pki.services;
+package pe.edu.uni.fc.cc.cc0f7.container.services;
 
 import org.bouncycastle.asn1.x500.X500Name;
 import org.bouncycastle.cert.X509CertificateHolder;
@@ -23,9 +23,11 @@ import static pe.edu.uni.fc.cc.cc0f7.common.Constants.RSA_SIGN_ALGORITHM;
  */
 public class CertificateGeneratorService {
     private final String provider;
+    public CertificateGeneratorService() {this(BC_FIPS_PROVIDER);}
     public CertificateGeneratorService(String provider) {
         this.provider = provider;
     }
+
     public X509Certificate generateRSASelfSignedCertificate(KeyPair keyPair, String dn, int validityDays){
         long now = System.currentTimeMillis();
         Date notBefore = new Date(now);
