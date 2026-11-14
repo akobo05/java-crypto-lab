@@ -44,6 +44,8 @@ public class Constants {
     public static final int AES_KEY_SIZE_256 = 256;
     public static final String AES_ALIAS = "aes_key";
     //RSA
+    public static final String RSA_CONTAINER_FILENAME = Paths.get(USER_HOME, "rsa-container" + P12_EXTENSION).toString();
+    public static final String RSA_ALIAS = "rsa_key";
     public static final int RSA_KEY_SIZE_2048 = 2048;
     public static final int RSA_KEY_SIZE_4096 = 4096;
     public static final String RSA_ALGORITHM = "RSA";
