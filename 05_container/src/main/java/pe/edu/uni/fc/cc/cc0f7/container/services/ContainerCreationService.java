@@ -1,7 +1,6 @@
 package pe.edu.uni.fc.cc.cc0f7.container.services;
 
 import javax.crypto.SecretKey;
-import javax.swing.*;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -96,63 +95,89 @@ public class ContainerCreationService {
             PrivateKey privateKey,
             X509Certificate[] certificateChain
     ){
-        if (filePath ==null || filePath.isEmpty()||
-        password==null ||password.isEmpty()||
-        alias == null || alias.isEmpty()){
-            System.err.println("Las cadenas de texto deben se cadenas validas");
+        if (filePath == null || filePath.isEmpty() ||
+                password == null || password.isEmpty() ||
+                alias == null || alias.isEmpty()) {
+            System.err.println("Las cadenas de texto deben ser cadenas validas!");
             return false;
         }
         if (fileExists(filePath)){
-            System.err.println("El contenedor "+ filePath+"ya existe");
+            System.err.println("El contenedor " + filePath + " ya existe !!!");
             return false;
         }
-        if (privateKey == null || certificateChain==null){
+        if (privateKey == null || certificateChain == null) {
             System.err.println("El material criptografico es incorrecto!");
             return false;
         }
         try {
-            KeyStore ks = KeyStore.getInstance(PKCS12_KEYSTORE_TYPE,provider);
-            ks.load(null,password.toCharArray());
-            KeyStore.PrivateKeyEntry entry = new KeyStore.PrivateKeyEntry(privateKey,certificateChain);
-            KeyStore.PasswordProtection protection =  new KeyStore.PasswordProtection(password.toCharArray());
-            ks.setEntry(alias,entry,protection);
-            try (FileOutputStream fos = new FileOutputStream(filePath)){
-                ks.store(fos,password.toCharArray());
+            KeyStore ks = KeyStore.getInstance(PKCS12_KEYSTORE_TYPE, provider);
+            ks.load(null, password.toCharArray());
+            KeyStore.PrivateKeyEntry entry = new KeyStore.PrivateKeyEntry(privateKey, certificateChain);
+            KeyStore.PasswordProtection protection = new KeyStore.PasswordProtection(password.toCharArray());
+            ks.setEntry(alias, entry, protection);
+            try(FileOutputStream fos = new FileOutputStream(filePath)){
+                ks.store(fos, password.toCharArray());
             }
             return true;
-        } catch (KeyStoreException | NoSuchProviderException | CertificateException | IOException |
-                 NoSuchAlgorithmException e) {
-            System.err.println("Error al intentar almacenar el contenedor "+e);
+        } catch (KeyStoreException | NoSuchProviderException | NoSuchAlgorithmException | IOException |
+                 CertificateException e) {
+            System.err.println("Error al intentar almacenar el contenedor: " + e);
             throw new RuntimeException(e);
         }
+
     }
 
-    public record Credential(PrivateKey privateKey, X509Certificate certificate){};
+    public record Credential(PrivateKey privateKey, X509Certificate certificate) {}
 
-    public Credential loadCredentialFromContainer(String filePath, String password,String alias){
+    public Credential loadCredentialFromContainer(String filePath, String password, String alias) {
         Credential credential;
-        if (filePath ==null || filePath.isEmpty()||
-                password==null ||password.isEmpty()||
-                alias == null || alias.isEmpty()){
-            System.err.println("Las cadenas de texto deben se cadenas validas");
+        if (filePath == null || filePath.isEmpty() ||
+                password == null || password.isEmpty() ||
+                alias == null || alias.isEmpty()) {
+            System.err.println("Las cadenas de texto deben ser cadenas validas!");
             return null;
         }
         if (!fileExists(filePath)){
-            System.err.println("El contenedor "+ filePath+ " no existe");
+            System.err.println("El contenedor " + filePath + " no existe!");
             return null;
         }
         try {
-            KeyStore ks = KeyStore.getInstance(PKCS12_KEYSTORE_TYPE,provider);
+            KeyStore ks = KeyStore.getInstance(PKCS12_KEYSTORE_TYPE, provider);
             try (FileInputStream fis = new FileInputStream(filePath)){
-                ks.load(fis,password.toCharArray());
+                ks.load(fis, password.toCharArray());
             }
-            PrivateKey privateKey = (PrivateKey) ks.getKey(alias,password.toCharArray());
+            PrivateKey privateKey = (PrivateKey) ks.getKey(alias, password.toCharArray());
             X509Certificate certificate = (X509Certificate) ks.getCertificate(alias);
-            credential = new Credential(privateKey,certificate);
+            credential = new Credential(privateKey, certificate);
         } catch (KeyStoreException | NoSuchProviderException | IOException | NoSuchAlgorithmException |
-                 CertificateException | UnrecoverableKeyException e) {
+                 UnrecoverableKeyException | CertificateException e) {
             throw new RuntimeException(e);
         }
         return credential;
+    }
+
+    public boolean saveTrustStore(String filePath, String password, String alias, X509Certificate cer) {
+        if(filePath == null || filePath.isEmpty() ||
+                password == null || password.isEmpty() ||
+                alias == null || alias.isEmpty() ||
+                cer == null
+        ){
+         return false;
+        }
+        if(fileExists(filePath)){
+            System.err.println("El contenedor " + filePath + " ya ha sido creado!");
+            return false;
+        }
+        try {
+            KeyStore trustStore = KeyStore.getInstance(PKCS12_KEYSTORE_TYPE);
+            trustStore.load(null, null);
+            trustStore.setCertificateEntry(alias, cer);
+            try (FileOutputStream fos = new FileOutputStream(filePath)){
+                trustStore.store(fos, password.toCharArray());
+            }
+            return true;
+        } catch (KeyStoreException | NoSuchAlgorithmException | IOException | CertificateException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

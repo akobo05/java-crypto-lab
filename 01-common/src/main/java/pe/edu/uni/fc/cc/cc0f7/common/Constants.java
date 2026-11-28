@@ -43,7 +43,7 @@ public class Constants {
     public static final String CA_ROOT_ALIAS = "ca_root_alias";
     public static final String END_USER_ALIAS = "end_user_alias";
     public static final int CA_ROOT_VALIDITY_DAYS = 365*8;
-    public static final int END_USER_VALIDITY = 365;
+    public static final int END_USER_VALIDITY_DAYS = 365;
     // AES
     public static final String AES_CONTAINER_FILENAME = Paths.get(USER_HOME, "aes-container" + P12_EXTENSION).toString();
     // CERTIFICATES FILENAME
@@ -61,4 +61,12 @@ public class Constants {
     public static final String EC_ALGORITHM = "EC";
     public static final String EC_KEY_PARAMETER_SPEC = "secp256r1";
     public static final String EC_SIGN_ALGORITHM = "SHA256withECDSA";
+    //TLS
+    public static final String TLS_VERSION_1_3= "TLSv1.3";
+    public static final int TLS_PORT=8443;
+    public static final String SERVER_TLS_FILENAME=Paths.get(USER_HOME, "server-tls" + P12_EXTENSION).toString();
+    public static final String CLIENT_TLS_FILENAME = Paths.get(USER_HOME, "truststore" + P12_EXTENSION).toString();
+    public static final String SERVER_TLS_ALIAS = "server_tls_alias";
+    public static final String CLIENT_TLS_ALIAS = "client_tls_alias";
+
 }

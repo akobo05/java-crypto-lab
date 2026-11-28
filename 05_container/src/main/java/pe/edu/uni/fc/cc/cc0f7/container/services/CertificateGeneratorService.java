@@ -23,11 +23,12 @@ import static pe.edu.uni.fc.cc.cc0f7.common.Constants.RSA_SIGN_ALGORITHM;
  */
 public class CertificateGeneratorService {
     private final String provider;
-    public CertificateGeneratorService() {this(BC_FIPS_PROVIDER);}
+    public CertificateGeneratorService() {
+        this(BC_FIPS_PROVIDER);
+    }
     public CertificateGeneratorService(String provider) {
         this.provider = provider;
     }
-
     public X509Certificate generateRSASelfSignedCertificate(KeyPair keyPair, String dn, int validityDays){
         long now = System.currentTimeMillis();
         Date notBefore = new Date(now);
