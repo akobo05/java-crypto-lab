@@ -1,5 +1,7 @@
 package pe.edu.uni.fc.cc.cc0f7.asymmetric.services;
 
+import org.bouncycastle.jcajce.spec.MLDSAParameterSpec;
+
 import java.security.InvalidAlgorithmParameterException;
 import java.security.NoSuchProviderException;
 import java.security.KeyPair;
@@ -17,9 +19,17 @@ import static pe.edu.uni.fc.cc.cc0f7.common.Constants.*;
 public class KeyPairGeneratorService {
     private final AlgorithmParameterSpec algorithmParameterSpec;
     private final String algorithm;
+    private final String provider;
     private boolean instanced;
 
+    public KeyPairGeneratorService(AlgorithmParameterSpec algorithmParameterSpec, String provider) {
+        this.provider=provider;
+        this.instanced = false;
+        this.algorithmParameterSpec = algorithmParameterSpec;
+        this.algorithm = inferAlgorithm(algorithmParameterSpec);
+    }
     public KeyPairGeneratorService(AlgorithmParameterSpec algorithmParameterSpec) {
+        this.provider = BC_FIPS_PROVIDER;
         this.instanced = false;
         this.algorithmParameterSpec = algorithmParameterSpec;
         this.algorithm = inferAlgorithm(algorithmParameterSpec);
@@ -32,6 +42,9 @@ public class KeyPairGeneratorService {
         } else if (algorithmParameterSpec instanceof ECGenParameterSpec) {
             instanced = true;
             return EC_ALGORITHM;
+        } else if (algorithmParameterSpec instanceof MLDSAParameterSpec) {
+            instanced = true;
+            return ML_DSA_ALGORITHM;
         } else {
             throw new IllegalArgumentException("No se pudo determinar el algoritmo!");
         }
@@ -41,7 +54,7 @@ public class KeyPairGeneratorService {
         if(!instanced) {return null;}
         KeyPair keyPair;
         try {
-            KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance(algorithm, BC_FIPS_PROVIDER);
+            KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance(algorithm, provider);
             keyPairGenerator.initialize(algorithmParameterSpec);
             keyPair = keyPairGenerator.generateKeyPair();
         } catch (NoSuchAlgorithmException | InvalidAlgorithmParameterException | NoSuchProviderException e) {

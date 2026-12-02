@@ -29,6 +29,11 @@
             <artifactId>bcpkix-fips</artifactId>
             <version>2.1.12</version>
         </dependency>
+        <dependency>
+            <groupId>org.bouncycastle</groupId>
+            <artifactId>bcprov-jdk18on</artifactId>
+            <version>1.84</version>
+        </dependency>
     </dependencies>
 
 </project>

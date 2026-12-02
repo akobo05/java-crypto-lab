@@ -29,6 +29,7 @@ public class Constants {
     public static final int PBKDF2_KEY_SIZE_512 = 512;
     // PROVIDER
     public static final String BC_FIPS_PROVIDER = "BCFIPS";
+    public static final String BC_PROVIDER = "BC";
     // FILENAME
     public static final String P12_EXTENSION = ".p12";
     public static final String CER_EXTENSION = ".cer";
@@ -68,5 +69,8 @@ public class Constants {
     public static final String CLIENT_TLS_FILENAME = Paths.get(USER_HOME, "truststore" + P12_EXTENSION).toString();
     public static final String SERVER_TLS_ALIAS = "server_tls_alias";
     public static final String CLIENT_TLS_ALIAS = "client_tls_alias";
-
+    //MLDSA
+    public static final String ML_DSA_ALGORITHM="MLDSA";
+    // MLKEM
+    public static final String ML_KEM_ALGORITHM = "ML-KEM";
 }

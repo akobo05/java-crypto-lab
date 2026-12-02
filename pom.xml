@@ -19,6 +19,7 @@
         <module>08_pki</module>
         <module>09_digital_signature</module>
         <module>10_tls</module>
+        <module>11_pqc</module>
     </modules>
 
     <properties>
