@@ -1,6 +1,7 @@
 package pe.edu.uni.fc.cc.cc0f7.asymmetric.services;
 
 import org.bouncycastle.jcajce.spec.MLDSAParameterSpec;
+import org.bouncycastle.jcajce.spec.MLKEMParameterSpec;
 
 import java.security.InvalidAlgorithmParameterException;
 import java.security.NoSuchProviderException;
@@ -45,6 +46,9 @@ public class KeyPairGeneratorService {
         } else if (algorithmParameterSpec instanceof MLDSAParameterSpec) {
             instanced = true;
             return ML_DSA_ALGORITHM;
+        } else if (algorithmParameterSpec instanceof MLKEMParameterSpec) {
+            instanced = true;
+            return ML_KEM_ALGORITHM;
         } else {
             throw new IllegalArgumentException("No se pudo determinar el algoritmo!");
         }

@@ -55,6 +55,7 @@ public class Constants {
     public static final String RSA_CONTAINER_FILENAME = Paths.get(USER_HOME, "rsa-container" + P12_EXTENSION).toString();
     public static final String RSA_ALIAS = "rsa_key";
     public static final int RSA_KEY_SIZE_2048 = 2048;
+    public static final int RSA_KEY_SIZE_3072 = 3072;
     public static final int RSA_KEY_SIZE_4096 = 4096;
     public static final String RSA_ALGORITHM = "RSA";
     public static final String RSA_SIGN_ALGORITHM = "SHA256WithRSA";
